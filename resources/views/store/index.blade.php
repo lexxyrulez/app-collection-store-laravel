@@ -2,18 +2,23 @@
 
 @section('content')
 <section class="hero">
+    @if ($motifs = config("store.themes.{$theme}.motifs"))
+        <div class="season" aria-hidden="true">
+            @for ($i = 0; $i < 12; $i++)<span>{{ $motifs[$i % count($motifs)] }}</span>@endfor
+        </div>
+    @endif
     <div class="wrap hero-grid">
         <div>
-            <p class="kicker">Programu za kila siku · Apps for every day</p>
-            <h1>Useful apps for Tanzania, free and ready on any phone.</h1>
-            <p class="lead">Open an app straight from your browser and install it on your home screen in one tap. No Play Store, no big downloads, works on cheap phones too.</p>
+            <p class="kicker">{{ __('store.greetings')[$theme] ?? __('store.kicker') }}</p>
+            <h1>{{ __('store.headline') }}</h1>
+            <p class="lead">{{ __('store.lead') }}</p>
             <div class="row hero-actions">
-                <a class="btn-main" href="#apps">Browse apps</a>
-                <button type="button" class="btn-ghost" data-install-store hidden>Install the store</button>
-                <a class="btn-ghost" href="#how" data-hide-when-installable>How it works</a>
+                <a class="btn-main" href="#apps">{{ __('store.browse') }}</a>
+                <button type="button" class="btn-ghost" data-install-store hidden>{{ __('store.install_the_store') }}</button>
+                <a class="btn-ghost" href="#how" data-hide-when-installable>{{ __('store.how_it_works') }}</a>
             </div>
             @if ($totalInstalls > 0)
-                <p class="hero-stat"><strong>{{ number_format($totalInstalls) }}</strong> installs so far</p>
+                <p class="hero-stat"><strong>{{ number_format($totalInstalls) }}</strong> {{ __('store.installs_so_far') }}</p>
             @endif
         </div>
         <div class="hero-phone" aria-hidden="true">
@@ -31,11 +36,11 @@
 
 <main class="wrap" id="apps">
     <form class="store-tools" method="get" action="{{ route('store.index') }}#apps">
-        <input type="search" name="q" value="{{ $q }}" placeholder="Search apps" aria-label="Search apps">
+        <input type="search" name="q" value="{{ $q }}" placeholder="{{ __('store.search') }}" aria-label="{{ __('store.search') }}">
         <div class="chips">
-            <a href="{{ route('store.index', array_filter(['q' => $q])) }}#apps" class="chip {{ $category === '' ? 'on' : '' }}">All</a>
+            <a href="{{ route('store.index', array_filter(['q' => $q])) }}#apps" class="chip {{ $category === '' ? 'on' : '' }}">{{ __('store.all') }}</a>
             @foreach ($categories as $c)
-                <a href="{{ route('store.index', array_filter(['q' => $q, 'category' => $c])) }}#apps" class="chip {{ $category === $c ? 'on' : '' }}">{{ $c }}</a>
+                <a href="{{ route('store.index', array_filter(['q' => $q, 'category' => $c])) }}#apps" class="chip {{ $category === $c ? 'on' : '' }}">{{ \App\Models\App::categoryLabel($c) }}</a>
             @endforeach
         </div>
     </form>
@@ -43,34 +48,34 @@
     <div class="app-cards">
         @forelse ($apps as $a)
             <article class="app-card" style="--c: {{ $a->color }}">
-                <a class="app-card-hit" href="{{ route('apps.show', $a) }}" aria-label="About {{ $a->name }}"></a>
+                <a class="app-card-hit" href="{{ route('apps.show', $a) }}" aria-label="{{ __('store.about', ['app' => $a->name]) }}"></a>
                 <img src="{{ $a->iconUrl() }}" alt="" class="logo-md">
                 <div class="app-card-body">
-                    <h2>{{ $a->name }} @if ($a->created_at?->gt(now()->subDays(30)))<span class="badge">New</span>@endif</h2>
-                    <p class="meta">{{ $a->category }} · Free</p>
+                    <h2>{{ $a->name }} @if ($a->created_at?->gt(now()->subDays(30)))<span class="badge">{{ __('store.new') }}</span>@endif</h2>
+                    <p class="meta">{{ $a->categoryLabel($a->category) }} · {{ __('store.free') }}</p>
                     <p>{{ $a->tagline }}</p>
                     <p class="meta card-stats">
                         @if ($a->rating_count)
                             <span>★ {{ number_format($a->rating_avg, 1) }}</span>
                         @endif
-                        <span>{{ $a->installsLabel() }} installs</span>
+                        <span>{{ __('store.card_installs', ['count' => $a->installsLabel()]) }}</span>
                     </p>
                 </div>
-                <a class="btn-open" href="{{ route('apps.show', $a) }}">Get</a>
+                <a class="btn-open" href="{{ route('apps.show', $a) }}">{{ __('store.get') }}</a>
             </article>
         @empty
-            <p class="meta">{{ $q || $category ? 'No apps match that search yet.' : 'No apps yet. New apps are on their way.' }}</p>
+            <p class="meta">{{ $q || $category ? __('store.no_match') : __('store.no_apps') }}</p>
         @endforelse
     </div>
 </main>
 
 <section class="how" id="how">
     <div class="wrap">
-        <h2>How it works</h2>
+        <h2>{{ __('store.how_it_works') }}</h2>
         <ol class="steps">
-            <li><strong>Pick an app</strong><span>Browse {{ config('store.name') }} and open any app. It runs right away in your browser.</span></li>
-            <li><strong>Tap Install</strong><span>The app gets its own icon on your home screen and opens like any other app.</span></li>
-            <li><strong>Rate it</strong><span>Leave stars and a comment so others know which apps are worth trying.</span></li>
+            <li><strong>{{ __('store.step1') }}</strong><span>{{ __('store.step1_text', ['store' => config('store.name')]) }}</span></li>
+            <li><strong>{{ __('store.step2') }}</strong><span>{{ __('store.step2_text') }}</span></li>
+            <li><strong>{{ __('store.step3') }}</strong><span>{{ __('store.step3_text') }}</span></li>
         </ol>
     </div>
 </section>

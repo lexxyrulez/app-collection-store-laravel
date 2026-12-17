@@ -51,6 +51,12 @@ class App extends Model
         return $this->icon_path ? Storage::disk('public')->url($this->icon_path) : asset('images/app-placeholder.svg');
     }
 
+    /** The category in the visitor's language, or as the admin typed it when there is no translation. */
+    public static function categoryLabel(string $category): string
+    {
+        return trans('store.categories')[$category] ?? $category;
+    }
+
     public function featureList(): array
     {
         return array_values(array_filter(array_map('trim', explode("\n", (string) $this->features))));
@@ -59,8 +65,13 @@ class App extends Model
     public function installsLabel(): string
     {
         $n = $this->installs;
-        if ($n >= 1_000_000) return rtrim(rtrim(number_format($n / 1_000_000, 1), '0'), '.').'M+';
-        if ($n >= 1_000) return rtrim(rtrim(number_format($n / 1_000, 1), '0'), '.').'K+';
+        if ($n >= 1_000_000) {
+            return rtrim(rtrim(number_format($n / 1_000_000, 1), '0'), '.').'M+';
+        }
+        if ($n >= 1_000) {
+            return rtrim(rtrim(number_format($n / 1_000, 1), '0'), '.').'K+';
+        }
+
         return (string) $n;
     }
 }

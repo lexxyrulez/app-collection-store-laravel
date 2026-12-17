@@ -3,14 +3,18 @@
 use App\Http\Controllers\Admin\AppController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PreferenceController;
 use App\Http\Controllers\StoreController;
 use Illuminate\Support\Facades\Route;
 
 // Public store (no login)
-Route::get('/', [StoreController::class, 'index'])->name('store.index');
-Route::get('/apps/{app}', [StoreController::class, 'show'])->name('apps.show');
-Route::match(['get', 'post'], '/apps/{app}/install', [StoreController::class, 'install'])->name('apps.install')->middleware('throttle:30,1');
-Route::post('/apps/{app}/reviews', [StoreController::class, 'review'])->name('apps.review')->middleware('throttle:10,1');
+Route::middleware('store.locale')->group(function () {
+    Route::get('/', [StoreController::class, 'index'])->name('store.index');
+    Route::get('/apps/{app}', [StoreController::class, 'show'])->name('apps.show');
+    Route::match(['get', 'post'], '/apps/{app}/install', [StoreController::class, 'install'])->name('apps.install')->middleware('throttle:30,1');
+    Route::post('/apps/{app}/reviews', [StoreController::class, 'review'])->name('apps.review')->middleware('throttle:10,1');
+    Route::put('/preferences', [PreferenceController::class, 'update'])->name('preferences.update');
+});
 
 // Super admin (there is no public sign-up; create the admin with: php artisan store:admin)
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');

@@ -71,14 +71,14 @@ class StoreController extends Controller
 
         $limiterKey = 'review:'.self::visitor($request);
         if (RateLimiter::tooManyAttempts($limiterKey, 5)) {
-            return back()->withErrors(['comment' => 'Too many reviews from you right now. Please try again later.']);
+            return back()->withErrors(['comment' => __('store.too_many_reviews')]);
         }
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:60'],
             'rating' => ['required', 'integer', 'between:1,5'],
             'comment' => ['nullable', 'string', 'max:1000'],
-        ], ['rating.required' => 'Please tap a star to rate the app.']);
+        ], ['rating.required' => __('store.rating_required')]);
 
         RateLimiter::hit($limiterKey, 3600);
 
@@ -88,7 +88,7 @@ class StoreController extends Controller
             $data + ['is_hidden' => false],
         );
 
-        return redirect()->to(route('apps.show', $app).'#reviews')->with('status', 'Thank you! Your review has been added.');
+        return redirect()->to(route('apps.show', $app).'#reviews')->with('status', __('store.review_added'));
     }
 
     public static function visitor(Request $request): string

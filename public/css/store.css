@@ -203,3 +203,49 @@ label.check { flex-direction: row !important; align-items: center; font-weight: 
 .danger-zone { margin-top: 8px; }
 .btn-danger { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid light-dark(#b3261e, #ff8a80); color: light-dark(#b3261e, #ff8a80); background: transparent; font-weight: 700; cursor: pointer; }
 .admin .store-top nav { display: flex !important; flex-wrap: wrap; gap: 14px; }
+
+/* ---------- Language and theme menus ---------- */
+.prefs-bar { background: var(--green-deep); color: #fff; font-size: 14px; }
+.prefs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; padding-top: 4px; padding-bottom: 4px; }
+.prefs label { display: flex; align-items: center; gap: 8px; }
+.prefs select, .prefs button { font: inherit; font-weight: 600; color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; min-height: 36px; padding: 0 10px; max-width: 230px; cursor: pointer; }
+.prefs option { color: #111; background: #fff; }
+.prefs select:focus-visible { outline: 3px solid var(--sun); outline-offset: 1px; }
+@media (max-width: 560px) {
+  .prefs { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+  .prefs label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .prefs select { width: 100%; max-width: none; min-height: 44px; }
+}
+
+/* ---------- Seasonal themes: when one is used is set in config/store.php ---------- */
+:root[data-season='christmas'] { --green: #a61b29; --green-deep: #5f0f18; --sun: #ffd76a; }
+:root[data-season='new_year'] { --green: #1b1f5e; --green-deep: #0d1038; --sun: #ffd23f; }
+:root[data-season='valentine'] { --green: #b3204f; --green-deep: #6b1030; --sun: #ffc9d9; }
+:root[data-season='easter'] { --green: #5b4a9e; --green-deep: #3a2f69; --sun: #ffe27a; }
+:root[data-season='eid'] { --green: #0b5a5e; --green-deep: #063638; --sun: #f4cf74; }
+:root[data-season='tanzania'] { --green: #005f9e; --green-deep: #0b1a14; --sun: #fcd116; }
+:root[data-season='halloween'] { --green: #3b1a52; --green-deep: #1c0b2a; --sun: #ff9a3c; }
+:root:not([data-season='classic']) .phone-screen { background: linear-gradient(160deg, var(--green), var(--green-deep)); }
+:root:not([data-season='classic'], [data-theme='light']) .rating-bars .track span { background: light-dark(var(--green), var(--sun)); }
+
+.hero { position: relative; }
+.hero .wrap { position: relative; z-index: 1; }
+.season { position: absolute; inset: 0; pointer-events: none; }
+.season span { position: absolute; top: -40px; left: calc(var(--x) * 1%); font-size: 22px; color: var(--sun); opacity: 0.45; animation: season-fall var(--t, 14s) linear var(--d, 0s) infinite; }
+.season span:nth-child(1) { --x: 3; --t: 15s; --d: -2s; }
+.season span:nth-child(2) { --x: 12; --t: 19s; --d: -11s; font-size: 16px; }
+.season span:nth-child(3) { --x: 20; --t: 13s; --d: -6s; font-size: 28px; }
+.season span:nth-child(4) { --x: 29; --t: 17s; --d: -14s; }
+.season span:nth-child(5) { --x: 37; --t: 21s; --d: -4s; font-size: 18px; }
+.season span:nth-child(6) { --x: 46; --t: 14s; --d: -9s; font-size: 26px; }
+.season span:nth-child(7) { --x: 54; --t: 18s; --d: -1s; }
+.season span:nth-child(8) { --x: 63; --t: 16s; --d: -12s; font-size: 16px; }
+.season span:nth-child(9) { --x: 71; --t: 20s; --d: -7s; font-size: 30px; }
+.season span:nth-child(10) { --x: 80; --t: 15s; --d: -10s; }
+.season span:nth-child(11) { --x: 88; --t: 18s; --d: -5s; font-size: 18px; }
+.season span:nth-child(12) { --x: 95; --t: 13s; --d: -8s; font-size: 24px; }
+@keyframes season-fall { to { transform: translate(24px, 720px) rotate(200deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .season span { animation: none; top: 24px; }
+  .season span:nth-child(even) { top: auto; bottom: 44px; }
+}

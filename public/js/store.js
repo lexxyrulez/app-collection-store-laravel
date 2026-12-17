@@ -35,11 +35,15 @@
     }),
   )
 
+  // Language and theme apply as soon as one is chosen.
+  const prefs = document.querySelector('[data-prefs]')
+  prefs?.addEventListener('change', () => prefs.requestSubmit())
+
   // App page: count the install, then open the app so the phone can install it.
   const appBtn = document.querySelector('[data-install-app]')
   appBtn?.addEventListener('click', async (e) => {
     e.preventDefault()
-    appBtn.textContent = 'Opening…'
+    appBtn.textContent = appBtn.dataset.opening
     try {
       const res = await fetch(appBtn.dataset.installApp, {
         method: 'POST',
