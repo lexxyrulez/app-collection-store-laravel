@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/DiaryApp-CSRSjnBN.js","assets/jsx-runtime-C-1E0pw6.js","assets/preload-helper-BL-rp3WQ.js","assets/preload-helper-MuwFbuea.css","assets/ui-CkkcCsoA.js"])))=>i.map(i=>d[i]);
+import"./jsx-runtime-C-1E0pw6.js";import{n as e,t}from"./preload-helper-BL-rp3WQ.js";e(`diary`,()=>t(()=>import(`./DiaryApp-CSRSjnBN.js`),__vite__mapDeps([0,1,2,3,4])));
