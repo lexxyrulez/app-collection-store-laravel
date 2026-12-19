@@ -13,12 +13,12 @@ class DatabaseSeeder extends Seeder
     {
         $apps = [
             [
-                'slug' => 'home-expenses', 'icon' => 'expenses.svg',
-                'name' => 'Home Expenses', 'category' => 'Money', 'color' => '#0f7a4f', 'sort_order' => 1,
-                'tagline' => 'Know where your household money goes',
-                'description' => "Record what the household spends on food, rent, school fees, transport, airtime and more.\nSee the total for each month and which categories take the most, so budgeting gets easier.",
-                'features' => "Add an expense in seconds\nMonthly totals and comparison with last month\nBreakdown by category\nShillings or any other currency",
-                'url' => url('expenses/index.html'),
+                'slug' => 'home-expenses', 'icon' => 'home-expenses-savings.svg',
+                'name' => 'Home Expenses and Savings', 'category' => 'Money', 'color' => '#183c35', 'sort_order' => 1,
+                'tagline' => 'Your household finances, together',
+                'description' => "A shared tracker for what your household spends and saves.\nCreate an account for your home, sign in from any phone or computer, and pick up where your household left off.",
+                'features' => "Track household expenses\nTrack savings\nShared by everyone in the household\nInstall it on your phone like an app",
+                'url' => 'https://homeexpenses.empoweredmindslearning.co.tz',
             ],
             [
                 'slug' => 'diary', 'icon' => 'diary.svg',
