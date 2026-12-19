@@ -9,5 +9,6 @@
     <label class="check"><input type="checkbox" name="remember" value="1"> Keep me signed in</label>
     @if ($errors->any())<p class="error">{{ $errors->first() }}</p>@endif
     <button class="btn-main" type="submit">Sign in</button>
+    @if ($canRegisterAdmin ?? false)<p><a href="{{ route('admin.register') }}">No admin yet? Create the super admin account</a></p>@endif
 </form>
 @endsection
