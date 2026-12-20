@@ -21,12 +21,12 @@ class DatabaseSeeder extends Seeder
                 'url' => 'https://homeexpenses.empoweredmindslearning.co.tz',
             ],
             [
-                'slug' => 'diary', 'icon' => 'diary.svg',
-                'name' => 'Diary', 'category' => 'Personal', 'color' => '#5b3fd6', 'sort_order' => 2,
-                'tagline' => 'A private place to write about your day',
-                'description' => "Write down what happened each day and how you felt.\nYour entries are private to your account, searchable, and safe on any phone or computer you sign in from.",
-                'features' => "Dated entries with a mood\nSearch old entries\nEdit or delete any time\nOnly you can read it",
-                'url' => url('diary/index.html'),
+                'slug' => 'diary', 'icon' => 'my-diary.svg',
+                'name' => 'My Diary', 'category' => 'Personal', 'color' => '#f5b800', 'sort_order' => 2,
+                'tagline' => 'Your moments, memories, wishes and goals',
+                'description' => "A private diary that works like a notes app on your phone.\nKeep events, unforgettable moments, new experiences, wishes, to-do lists, goals and memories with photos. Women also get a period and cycle tracker, and men a wealth history.",
+                'features' => "Events, moments, experiences and memories with photos\nWishes, goals and to-do lists with confetti when you finish\nCycle tracker for women, wealth history for men\nOnly you can read it\nInstall it on your phone like an app",
+                'url' => 'https://diary.empoweredmindslearning.co.tz',
             ],
         ];
 
