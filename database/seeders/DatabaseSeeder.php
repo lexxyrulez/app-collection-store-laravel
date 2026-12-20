@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
 {
-    /** Adds the first two apps. Change their links in Admin > Apps once they are hosted. */
+    /** Adds the apps. Change their links in Admin > Apps once they are hosted. */
     public function run(): void
     {
         $apps = [
@@ -27,6 +27,14 @@ class DatabaseSeeder extends Seeder
                 'description' => "A private diary that works like a notes app on your phone.\nKeep events, unforgettable moments, new experiences, wishes, promises, to-do lists, goals and memories with photos. Women also get a period and cycle tracker, and men a wealth history.",
                 'features' => "Events, moments, experiences and memories with photos\nWishes, promises, goals and to-do lists with confetti when you finish\nCycle tracker for women, wealth history for men\nOnly you can read it\nInstall it on your phone like an app",
                 'url' => 'https://diary.empoweredmindslearning.co.tz',
+            ],
+            [
+                'slug' => 'pangisha', 'icon' => 'pangisha.svg',
+                'name' => 'Pangisha', 'category' => 'Business', 'color' => '#d9541e', 'sort_order' => 3,
+                'tagline' => 'Rent, tenants and houses for rent in Tanzania',
+                'description' => "Simple property management for landlords, and free house-hunting for renters.\nLandlords keep their properties, tenants, rent payments, expenses and repairs in one place, and see who has paid, when the next rent is due and their real profit. Renters find empty houses, rooms, shops and offices in every region of Tanzania and contact the owner directly.",
+                'features' => "Paid until, next rent due and arrears for every tenant\nReceipts and WhatsApp or SMS rent reminders\nExpenses, repairs and profit reports\nFree listings with photos in all regions and districts\nRenters call or WhatsApp the owner directly, no dalali\nSwahili and English, install it on your phone like an app",
+                'url' => 'https://pangisha.empoweredmindslearning.co.tz',
             ],
         ];
 
