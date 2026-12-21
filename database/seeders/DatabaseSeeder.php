@@ -36,6 +36,14 @@ class DatabaseSeeder extends Seeder
                 'features' => "Paid until, next rent due and arrears for every tenant\nReceipts and WhatsApp or SMS rent reminders\nExpenses, repairs and profit reports\nFree listings with photos in all regions and districts\nRenters call or WhatsApp the owner directly, no dalali\nSwahili and English, install it on your phone like an app",
                 'url' => 'https://pangisha.empoweredmindslearning.co.tz',
             ],
+            [
+                'slug' => 'creatorbay', 'icon' => 'creatorbay.svg',
+                'name' => 'CreatorBay', 'category' => 'Entertainment', 'color' => '#ffb020', 'sort_order' => 4,
+                'tagline' => 'Tanzanian music and videos, straight from the creators',
+                'description' => "Listen, watch and support Tanzanian artists, filmmakers and teachers directly.\nCreators upload songs, movies, comedy, lessons and sermons, set their own price and see how many people play their work. During the testing period everything plays for free.",
+                'features' => "Play music and videos on your phone\nDownload when the creator allows it\nUploads carry on after a lost connection\nA studio for creators with plays, sales and balance\nGospel, Bongo Flava, Singeli, Taarab, movies, comedy and more\nSwahili and English, install it on your phone like an app",
+                'url' => 'https://creatorbay.empoweredmindslearning.co.tz',
+            ],
         ];
 
         foreach ($apps as $data) {
