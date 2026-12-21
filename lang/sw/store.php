@@ -73,6 +73,8 @@ return [
         'Health' => 'Afya',
         'Tools' => 'Zana',
         'Games' => 'Michezo',
+        'Events' => 'Sherehe',
+        'Entertainment' => 'Burudani',
         'Other' => 'Nyingine',
     ],
 

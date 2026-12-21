@@ -73,6 +73,8 @@ return [
         'Health' => 'Santé',
         'Tools' => 'Outils',
         'Games' => 'Jeux',
+        'Events' => 'Événements',
+        'Entertainment' => 'Divertissement',
         'Other' => 'Autre',
     ],
 

@@ -44,6 +44,14 @@ class DatabaseSeeder extends Seeder
                 'features' => "Play music and videos on your phone\nDownload when the creator allows it\nUploads carry on after a lost connection\nA studio for creators with plays, sales and balance\nGospel, Bongo Flava, Singeli, Taarab, movies, comedy and more\nSwahili and English, install it on your phone like an app",
                 'url' => 'https://creatorbay.empoweredmindslearning.co.tz',
             ],
+            [
+                'slug' => 'shamra', 'icon' => 'shamra.svg',
+                'name' => 'Shamra', 'category' => 'Events', 'color' => '#4a1237', 'sort_order' => 5,
+                'tagline' => 'Invitation cards with every guest\'s own name',
+                'description' => "Beautiful invitation cards for weddings, send-offs, kitchen parties, nikah, communion, birthdays, graduations and more.\nChoose a design, write the details and add your guests. Every guest gets a card with their own name and QR code, ready to send on WhatsApp. Shamra is free for now.",
+                'features' => "Designs for every kind of celebration\nPaste your whole guest list at once\nSend each card on WhatsApp, or download them all\nGuests answer whether they are coming, without an account\nScan the QR codes at the door, so a card never lets in more people than it says\nSwahili and English, install it on your phone like an app",
+                'url' => 'https://shamra.empoweredmindslearning.co.tz',
+            ],
         ];
 
         foreach ($apps as $data) {
