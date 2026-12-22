@@ -100,6 +100,14 @@ class DatabaseSeeder extends Seeder
                 'features' => "Book in a minute, no account needed\nThe mechanic comes to your home or office\nPick a free day, morning or afternoon\nFollow each step of your booking on one link\nCall or WhatsApp the workshop in one tap\nSwahili and English, install it on your phone like an app",
                 'url' => 'https://fundigari.empoweredmindslearning.co.tz',
             ],
+            [
+                'slug' => 'akili', 'icon' => 'akili.svg',
+                'name' => 'Akili', 'category' => 'Education', 'color' => '#3730a3', 'sort_order' => 12,
+                'tagline' => 'Quiz games for NECTA, Cambridge and IB',
+                'description' => "Play quizzes in 12 subjects for your syllabus and class, from primary to advanced level, with more than 6,700 questions.\nPlay alone, live with the whole class using a PIN, or challenge a friend. Weekly rankings, winners and badges, plus printable worksheets.",
+                'features' => "12 subjects, more than 500 questions in each\nNECTA, Cambridge and IB, primary to advanced level\nLive class games with a PIN, no account needed to join\nChallenge a friend to the same questions\nWeekly challenge, rankings and winners\nPrint worksheets with the answers on a separate page\nSwahili and English, install it on your phone like an app",
+                'url' => 'https://akili.empoweredmindslearning.co.tz',
+            ],
         ];
 
         foreach ($apps as $data) {
