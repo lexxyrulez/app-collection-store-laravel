@@ -52,6 +52,46 @@ class DatabaseSeeder extends Seeder
                 'features' => "Designs for every kind of celebration\nPaste your whole guest list at once\nSend each card on WhatsApp, or download them all\nGuests answer whether they are coming, without an account\nScan the QR codes at the door, so a card never lets in more people than it says\nSwahili and English, install it on your phone like an app",
                 'url' => 'https://shamra.empoweredmindslearning.co.tz',
             ],
+            [
+                'slug' => 'ujenzi', 'icon' => 'ujenzi.svg',
+                'name' => 'Ujenzi', 'category' => 'Tools', 'color' => '#c2590a', 'sort_order' => 6,
+                'tagline' => 'Know your building materials before you buy',
+                'description' => "Work out how many blocks, bags of cement, sand, aggregate, steel bars, tiles, paint and roofing sheets your building needs.\nSave each project with its parts, add your local prices and get one list of materials for the whole building with the total cost.",
+                'features' => "8 calculators: concrete, walls, plaster, tiles, paint, roof, steel bars and digging\nSave several projects, each with its own parts\nAdd your own prices to see the total cost\nOne list of materials to take to the hardware shop\nSwahili and English, install it on your phone like an app",
+                'url' => 'https://ujenzi.empoweredmindslearning.co.tz',
+            ],
+            [
+                'slug' => 'matokeo', 'icon' => 'matokeo.svg',
+                'name' => 'Matokeo', 'category' => 'Education', 'color' => '#1d4fb8', 'sort_order' => 7,
+                'tagline' => 'School results in NECTA format, without the stress',
+                'description' => "Enter your students' marks and Matokeo works out grades, points, divisions and positions the NECTA way.\nGet a full results sheet, a summary of girls and boys, and a private link each parent can open to see their child's results.",
+                'features' => "Grades, points, divisions and positions worked out for you\nPrimary, O-level and A-level\nPaste a whole class list at once\nSubject and division summary by girls and boys\nA private results link for each parent\nSwahili and English, install it on your phone like an app",
+                'url' => 'https://matokeo.empoweredmindslearning.co.tz',
+            ],
+            [
+                'slug' => 'viwanja', 'icon' => 'viwanja.svg',
+                'name' => 'Viwanja', 'category' => 'Business', 'color' => '#2f7d32', 'sort_order' => 8,
+                'tagline' => 'Sell plots and follow every instalment',
+                'description' => "For anyone selling plots: add your projects and plots, sell for cash or by instalments and record every payment with a receipt.\nSee who is behind with payments, remind them on WhatsApp, and share a public page of the plots still free.",
+                'features' => "Add many plots at once, for example 1-20\nSell by instalments and see who is behind\nA receipt for every payment\nReminders on WhatsApp\nA private statement link for each buyer\nA public page with the plots still for sale\nSwahili and English, install it on your phone like an app",
+                'url' => 'https://viwanja.empoweredmindslearning.co.tz',
+            ],
+            [
+                'slug' => 'kanisa', 'icon' => 'kanisa.svg',
+                'name' => 'Kanisa', 'category' => 'Faith', 'color' => '#6a3fa0', 'sort_order' => 9,
+                'tagline' => 'Your church records in one place',
+                'description' => "One app for any church: members, tithes and offerings, expenses, service attendance and events.\nSee whose birthday is coming and print a clear report for the month or the year, with the balance carried over.",
+                'features' => "Members list, paste the whole list at once\nTithes, offerings and other giving with receipts\nExpenses and the balance\nAttendance of men, women and children at each service\nEvents and upcoming birthdays\nA printable report for the month or the year\nSwahili and English, install it on your phone like an app",
+                'url' => 'https://kanisa.empoweredmindslearning.co.tz',
+            ],
+            [
+                'slug' => 'easybulk', 'icon' => 'easybulk.svg',
+                'name' => 'EasyBulk', 'category' => 'Business', 'color' => '#0b7a75', 'sort_order' => 10,
+                'tagline' => 'One SMS to all your customers',
+                'description' => "Send one SMS to all your customers, members or students at once.\nKeep your contacts in groups, see how many SMS a message uses and what it costs before you send, and buy SMS packages when you need them.",
+                'features' => "Contacts in groups, paste a whole list at once\nSee the SMS count and cost before sending\nYour own sender name\nSMS packages from 100 SMS\nSee which messages were sent and which failed\nSwahili and English, install it on your phone like an app",
+                'url' => 'https://easybulk.empoweredmindslearning.co.tz',
+            ],
         ];
 
         foreach ($apps as $data) {

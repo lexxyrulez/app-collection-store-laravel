@@ -75,6 +75,7 @@ return [
         'Games' => 'Jeux',
         'Events' => 'Événements',
         'Entertainment' => 'Divertissement',
+        'Faith' => 'Foi',
         'Other' => 'Autre',
     ],
 

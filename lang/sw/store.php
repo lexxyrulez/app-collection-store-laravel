@@ -75,6 +75,7 @@ return [
         'Games' => 'Michezo',
         'Events' => 'Sherehe',
         'Entertainment' => 'Burudani',
+        'Faith' => 'Imani',
         'Other' => 'Nyingine',
     ],
 
