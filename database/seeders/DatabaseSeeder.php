@@ -92,6 +92,14 @@ class DatabaseSeeder extends Seeder
                 'features' => "Contacts in groups, paste a whole list at once\nSee the SMS count and cost before sending\nYour own sender name\nSMS packages from 100 SMS\nSee which messages were sent and which failed\nSwahili and English, install it on your phone like an app",
                 'url' => 'https://easybulk.empoweredmindslearning.co.tz',
             ],
+            [
+                'slug' => 'fundigari', 'icon' => 'fundigari.svg',
+                'name' => 'Fundi Gari', 'category' => 'Tools', 'color' => '#0b2259', 'sort_order' => 11,
+                'tagline' => 'Car service where your car is',
+                'description' => "Book an oil change, brake pads, tyres and more, and the mechanic comes to your home or office.\nPick a free day and time, no account needed. A private link shows every step of your booking until the work is done.",
+                'features' => "Book in a minute, no account needed\nThe mechanic comes to your home or office\nPick a free day, morning or afternoon\nFollow each step of your booking on one link\nCall or WhatsApp the workshop in one tap\nSwahili and English, install it on your phone like an app",
+                'url' => 'https://fundigari.empoweredmindslearning.co.tz',
+            ],
         ];
 
         foreach ($apps as $data) {
